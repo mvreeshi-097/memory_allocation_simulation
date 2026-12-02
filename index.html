@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memory Allocation Simulator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>Memory allocation simulator</h1>
+<p class="sub">Dynamic contiguous partitioning. Request memory for processes, free them, and watch how each placement strategy creates or avoids external fragmentation.</p>
+
+<section class="panel">
+<div class="row">
+<label>Strategy
+<select id="algo"><option value="first">First fit</option><option value="next">Next fit</option><option value="best">Best fit</option><option value="worst">Worst fit</option></select></label>
+<label>Total memory
+<select id="total"><option>256</option><option selected>512</option><option>1024</option></select></label>
+<label>Process size (KB)<input id="size" type="number" min="1" value="64"></label>
+<button class="go" id="alloc">Allocate</button>
+<button id="step">Random step</button>
+<button id="auto">Auto run</button>
+<button id="compact">Compact</button>
+<button id="reset">Reset</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Physical memory</h2>
+<div class="mem" id="mem" role="img" aria-label="Memory map"></div>
+<div class="axis"><span>0</span><span id="endAxis"></span></div>
+</section>
+
+<section class="panel stats">
+<div class="stat"><b id="sUsed">0</b><span>KB in use</span></div>
+<div class="stat"><b id="sFree">0</b><span>KB free</span></div>
+<div class="stat"><b id="sHoles">0</b><span>holes</span></div>
+<div class="stat"><b id="sLarge">0</b><span>KB largest hole</span></div>
+<div class="stat"><b id="sFrag">0%</b><span>external fragmentation</span></div>
+<div class="stat"><b id="sFail">0</b><span>failed requests</span></div>
+</section>
+
+<div class="two">
+<section class="panel"><h2>Processes</h2><div class="scroll"><table><thead><tr><th>Process</th><th>Size</th><th>Base</th><th></th></tr></thead><tbody id="procs"></tbody></table></div></section>
+<section class="panel"><h2>Event log</h2><ul id="log"></ul></section>
+</div>
+</main>
+<script src="js/simulator.js"></script>
+</body>
+</html>
